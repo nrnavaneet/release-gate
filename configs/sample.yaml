@@ -1,0 +1,27 @@
+environments:
+  - name: staging
+    kubeContext: gke-team-staging
+    concurrencyLimit: 2
+    rolloutWindow:
+      days: ["Mon", "Tue", "Wed", "Thu"]
+      startHour: 9
+      endHour: 18
+      timezone: "America/Los_Angeles"
+  - name: prod
+    kubeContext: gke-team-prod
+    concurrencyLimit: 1
+providers:
+  staging:
+    type: kubernetes
+    namespace: "staging"
+  prod:
+    type: helm
+    chartPath: "./charts/app"
+    releaseName: "app"
+    namespace: "prod"
+    valuesFile: "./charts/values-prod.yaml"
+policies:
+  requireSignedImages: true
+  driftCheck: true
+  blockOnWarnings: true
+
